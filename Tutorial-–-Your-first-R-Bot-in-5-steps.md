@@ -104,7 +104,7 @@ Use the `MessageHandler`, another `Handler` subclass, to echo to all text messag
 
 ```r
 echo <- function(bot, update){
-	bot$sendMessage(chat_id = update$message$chat$id, text = update$message$text
+	bot$sendMessage(chat_id = update$message$chat$id, text = update$message$text)
 }
 
 echo_handler <- MessageHandler(Filters$text, echo)
