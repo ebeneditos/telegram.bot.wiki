@@ -1,0 +1,1 @@
+Wiki of [`telegram.ext`](https://github.com/ebeneditos/r-telegram-bot)© Copyright 2018 – Licensed by [Creative Commons Attribution 3.0 Unported License](https://creativecommons.org/licenses/by/3.0/).
