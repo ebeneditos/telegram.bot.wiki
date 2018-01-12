@@ -141,7 +141,8 @@ Not bad! However, some confused users might try to send commands to the bot that
 
 ```r
 unknown <- function(bot, update){
-	bot$sendMessage(chat_id = update$message$chat$id, text = "Sorry, I didn't understand that command.")
+	bot$sendMessage(chat_id = update$message$chat$id,
+                        text = "Sorry, I didn't understand that command.")
 }
 
 unknown_handler <- MessageHandler(Filters$command, unknown)
