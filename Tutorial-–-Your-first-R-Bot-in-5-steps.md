@@ -75,7 +75,7 @@ Now, you can define a function that should process a specific type of update:
 
 ```r
 start <- function(bot, update){
-	bot$sendMessage(chat_id = update$message$chat$id, text = "Hello Creator!")
+	bot$sendMessage(chat_id = update$message$chat_id, text = "Hello Creator!")
 }
 ```
 
@@ -104,7 +104,7 @@ Use the `MessageHandler`, another `Handler` subclass, to echo to all text messag
 
 ```r
 echo <- function(bot, update){
-	bot$sendMessage(chat_id = update$message$chat$id, text = update$message$text)
+	bot$sendMessage(chat_id = update$message$chat_id, text = update$message$text)
 }
 
 echo_handler <- MessageHandler(Filters$text, echo)
@@ -125,7 +125,7 @@ To make things easy, you can receive the arguments (as a `vector`, split on spac
 ```r
 caps <- function(bot, update, args){
 	text_caps <- toupper(paste(args, collapse = ' '))
-	bot$sendMessage(chat_id = update$message$chat$id, text = text_caps)
+	bot$sendMessage(chat_id = update$message$chat_id, text = text_caps)
 }
 
 caps_handler <- CommandHandler('caps', caps, pass_args = TRUE)
@@ -141,7 +141,7 @@ Not bad! However, some confused users might try to send commands to the bot that
 
 ```r
 unknown <- function(bot, update){
-	bot$sendMessage(chat_id = update$message$chat$id,
+	bot$sendMessage(chat_id = update$message$chat_id,
                         text = "Sorry, I didn't understand that command.")
 }
 
