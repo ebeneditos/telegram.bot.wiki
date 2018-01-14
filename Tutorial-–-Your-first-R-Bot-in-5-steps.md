@@ -50,7 +50,7 @@ And put the following line with
 your `TOKEN` in your `.Renviron`:
 
 ```bash
-R_TELEGRAM_BOT_RBot='TOKEN'
+R_TELEGRAM_BOT_RBot=TOKEN
 ```
 If you follow the suggested `R_TELEGRAM_BOT_` prefix convention you'll be able
 to use the `bot_token` function (otherwise you'll have to get
