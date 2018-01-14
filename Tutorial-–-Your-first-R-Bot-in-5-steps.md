@@ -115,7 +115,7 @@ dispatcher$add_handler(echo_handler)
 
 **Note:** The `Filters` class contains a number of functions that filter incoming messages for text, images, status updates and more.
 Any message that returns `TRUE` for at least one of the filters passed to `MessageHandler` will be accepted.
-You can also write your own filters if you want. See more in Advanced Filters.
+You can also write your own filters if you want.
 
 ### 5. Developing functionalities
 
