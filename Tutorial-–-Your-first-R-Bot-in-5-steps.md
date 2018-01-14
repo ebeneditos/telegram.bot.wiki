@@ -30,10 +30,10 @@ First, you first must create an `Update` object. Replace `'TOKEN'` with your Bot
 
 ```r
 library(telegram.ext)
-updater <- Updater$new(token='TOKEN')
+updater <- Updater(token='TOKEN')
 ```
 
-**Recommendation 1:** Following [Hadley's API
+**Recommendation:** Following [Hadley's API
 guidelines](http://github.com/hadley/httr/blob/master/vignettes/api-packages.Rmd#appendix-api-key-best-practices)
 it's unsafe to type the `TOKEN` just in the R script. It's better to use
 enviroment variables set in `.Renviron` file.
@@ -60,7 +60,7 @@ After you've finished these steps **restart R** in order to have
 working environment variables. You can then create the `Updater` object as:
 
 ```r
-updater <- Updater$new(token = bot_token('RBot'))
+updater <- Updater(token = bot_token('RBot'))
 ```
 
 **Recommendation 2:** For quicker access to the `Dispatcher` used by your `Updater`, you can introduce it locally:
@@ -111,9 +111,9 @@ echo_handler <- MessageHandler(Filters$text, echo)
 dispatcher$add_handler(echo_handler)
 ```
 
-**Note 1:** As soon as you add new handlers to `dispatcher`, they are in effect.
+**Note:** As soon as you add new handlers to `dispatcher`, they are in effect.
 
-**Note 2:** The `Filters` class contains a number of functions that filter incoming messages for text, images, status updates and more.
+**Note:** The `Filters` class contains a number of functions that filter incoming messages for text, images, status updates and more.
 Any message that returns `TRUE` for at least one of the filters passed to `MessageHandler` will be accepted.
 You can also write your own filters if you want. See more in Advanced Filters.
 
