@@ -84,7 +84,7 @@ To accomplish that, you can use a `CommandHandler` (one of the provided `Handler
 
 ```r
 start_handler <- CommandHandler('start', start)
-updater$add_command(start_handler)
+dispatcher$add_handler(start_handler)
 ```
 
 ### 3. Starting the bot
