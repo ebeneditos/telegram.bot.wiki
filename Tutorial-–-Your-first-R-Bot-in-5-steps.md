@@ -107,7 +107,7 @@ echo <- function(bot, update){
 	bot$sendMessage(chat_id = update$message$chat_id, text = update$message$text)
 }
 
-echo_handler <- MessageHandler(Filters$text, echo)
+echo_handler <- MessageHandler(echo, Filters$text)
 dispatcher$add_handler(echo_handler)
 ```
 
@@ -145,7 +145,7 @@ unknown <- function(bot, update){
                         text = "Sorry, I didn't understand that command.")
 }
 
-unknown_handler <- MessageHandler(Filters$command, unknown)
+unknown_handler <- MessageHandler(unknown, Filters$command)
 dispatcher$add_handler(unknown_handler)
 ```
 
