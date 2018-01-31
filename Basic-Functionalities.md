@@ -1,9 +1,9 @@
 In the [previous tutorial](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps) we saw how to build quickly a Telegram Bot with R and `telegram.ext`. But our Bot can now only answer to the `/start` command, so now we are going to add a couple of functionalities, including:
 
-- [Text responses]()
-- [Commands with arguments]()
-- [Unknown command handling]()
-- [Stopping the Bot](#attribution)
+- [Text responses](#text-responses)
+- [Commands with arguments](#commands-with-arguments)
+- [Unknown command handling](#unknown-command-handling)
+- [Stopping the Bot](#stopping-the-bot)
 
 ### Text responses
 
@@ -47,7 +47,7 @@ This is required to let the handler know that you want it to pass the list of co
 All handler classes have keyword arguments like this. Some are the same among all handlers, some are specific to the handler class.
 If you use a new type of handler for the first time, look it up in the docs and see if one of them is useful to you.
 
-### Unknown commands handling
+### Unknown command handling
 
 Not bad! However, some confused users might try to send commands to the bot that it doesn't understand, so you can use a `MessageHandler` with a `command` filter to reply to all commands that were not recognized by the previous handlers.
 
