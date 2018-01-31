@@ -23,7 +23,7 @@ To begin, you'll need an Access Token. If you already read and followed [Introdu
 
 So, *let's get started!*
 
-### 1. Creating the `Updater` object
+#### 1. Creating the `Updater` object
 
 First, you first must create an `Update` object. Replace `'TOKEN'` with your Bot's API token.
 
@@ -68,7 +68,7 @@ updater <- Updater(token = bot_token('RBot'))
 dispatcher <- updater$dispatcher
 ```
 
-### 2. The first function
+#### 2. The first function
 
 Now, you can define a function that should process a specific type of update:
 
@@ -86,7 +86,7 @@ start_handler <- CommandHandler('start', start)
 dispatcher$add_handler(start_handler)
 ```
 
-### 3. Starting the bot
+#### 3. Starting the bot
 
 And that's all you need. To start the bot, run:
 
