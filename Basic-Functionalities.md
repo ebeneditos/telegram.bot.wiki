@@ -1,4 +1,4 @@
-In the previous [tutorial](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps) we saw how to build quickly a Telegram Bot with R and `telegram.ext`. But our Bot can now only answer to the `/start` command, so now we are going to add a couple of functionalities, including:
+In the [previous tutorial](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps) we saw how to build quickly a Telegram Bot with R and `telegram.ext`. But our Bot can now only answer to the `/start` command, so now we are going to add a couple of functionalities, including:
 
 - [Text responses]()
 - [Commands with arguments]()
