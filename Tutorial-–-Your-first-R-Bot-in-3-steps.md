@@ -5,8 +5,7 @@
 	1. [Creating the `Updater` object](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#1-creating-the-updater-object)
 	2. [The first function](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#2-the-first-function)
 	3. [Starting the bot](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#3-starting-the-bot)
-	4. [Adding text responses](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#4-adding-text-responses)
-	5. [Developing functionalities](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#5-developing-functionalities)
+- [What to read next?](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#what-to-read-next?)
 - [Attribution](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#attribution)
 
 ## Introduction
@@ -96,58 +95,6 @@ updater$start_polling()
 ```
 
 Give it a try! Start a chat with your bot and issue the `/start` command - if all went right, it will reply.
-
-### 4. Adding text responses
-
-But our Bot can now only answer to the `/start` command. Let's add another handler that listens for regular messages.
-Use the `MessageHandler`, another `Handler` subclass, to echo to all text messages:
-
-```r
-echo <- function(bot, update){
-	bot$sendMessage(chat_id = update$message$chat_id, text = update$message$text)
-}
-
-echo_handler <- MessageHandler(echo, Filters$text)
-dispatcher$add_handler(echo_handler)
-```
-
-**Note:** As soon as you add new handlers to `dispatcher`, they are in effect.
-
-**Note:** The `Filters` object contains a number of functions that filter incoming messages for text, images, status updates and more.
-Any message that returns `TRUE` for at least one of the filters passed to `MessageHandler` will be accepted.
-You can also write your own filters if you want.
-
-### 5. Developing functionalities
-
-Let's add some actual functionality to your bot. We want to implement a `/caps` command that will take some text as an argument and reply to it in CAPS.
-To make things easy, you can receive the arguments (as a `vector`, split on spaces) that were passed to a command in the callback function:
-
-```r
-caps <- function(bot, update, args){
-	text_caps <- toupper(paste(args, collapse = ' '))
-	bot$sendMessage(chat_id = update$message$chat_id, text = text_caps)
-}
-
-caps_handler <- CommandHandler('caps', caps, pass_args = TRUE)
-dispatcher$add_handler(caps_handler)
-```
-
-**Note:** Take a look at the `pass_args = TRUE` in the `CommandHandler` initiation.
-This is required to let the handler know that you want it to pass the list of command arguments to the callback.
-All handler classes have keyword arguments like this. Some are the same among all handlers, some are specific to the handler class.
-If you use a new type of handler for the first time, look it up in the docs and see if one of them is useful to you.
-
-Not bad! However, some confused users might try to send commands to the bot that it doesn't understand, so you can use a `MessageHandler` with a `command` filter to reply to all commands that were not recognized by the previous handlers.
-
-```r
-unknown <- function(bot, update){
-	bot$sendMessage(chat_id = update$message$chat_id,
-                        text = "Sorry, I didn't understand that command.")
-}
-
-unknown_handler <- MessageHandler(unknown, Filters$command)
-dispatcher$add_handler(unknown_handler)
-```
 
 ## What to read next?
 
