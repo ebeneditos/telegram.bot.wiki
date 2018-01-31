@@ -94,7 +94,7 @@ Give it a try! Start a chat with your bot and issue the `/start` command - if al
 
 ### What to read next?
 
-Want more? In the [next page 'Basic Functionalities'](https://github.com/ebeneditos/telegram.ext/wiki/basic-functionalities) you can learn how to add some useful functionalities to the Bot.
+Want more? In the next page [Basic Functionalities](https://github.com/ebeneditos/telegram.ext/wiki/basic-functionalities) you can learn how to add some useful functionalities to the Bot.
 
 ### Attribution
 
