@@ -1,13 +1,13 @@
 ## Table of contents
 
-- [Introduction](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot#introduction)
-- [Your first R Bot, step by step](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-5-steps#your-first-r-bot-step-by-step)
-	1. [Creating the `Updater` object](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-5-steps#1-creating-the-updater-object)
-	2. [The first function](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-5-steps#2-the-first-function)
-	3. [Starting the bot](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-5-steps#3-starting-the-bot)
-	4. [Adding text responses](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-5-steps#4-adding-text-responses)
-	5. [Developing functionalities](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-5-steps#5-developing-functionalities)
-- [Attribution](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-5-steps#attribution)
+- [Introduction](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#introduction)
+- [Your first R Bot, step by step](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#your-first-r-bot-step-by-step)
+	1. [Creating the `Updater` object](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#1-creating-the-updater-object)
+	2. [The first function](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#2-the-first-function)
+	3. [Starting the bot](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#3-starting-the-bot)
+	4. [Adding text responses](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#4-adding-text-responses)
+	5. [Developing functionalities](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#5-developing-functionalities)
+- [Attribution](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#attribution)
 
 ## Introduction
 
@@ -149,7 +149,9 @@ unknown_handler <- MessageHandler(unknown, Filters$command)
 dispatcher$add_handler(unknown_handler)
 ```
 
-That's it for now! With this little tutorial you may have the first guidelines to develop your R bot!
+## What to read next?
+
+Want more? In the [next page: 'Basic Functionalities'](https://github.com/ebeneditos/telegram.ext/wiki/basic-functionalities) you can learn how to add some useful functionalities to the Bot.
 
 ## Attribution
 
