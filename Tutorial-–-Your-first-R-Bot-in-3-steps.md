@@ -1,10 +1,9 @@
 ### Table of contents
 
 - [Introduction](#introduction)
-- [Your first R Bot, step by step](#your-first-r-bot-step-by-step)
-	1. [Creating the `Updater` object](#1-creating-the-updater-object)
-	2. [The first function](#2-the-first-function)
-	3. [Starting the bot](#3-starting-the-bot)
+- 1. [Creating the `Updater` object](#1-creating-the-updater-object)
+- 2. [The first function](#2-the-first-function)
+- 3. [Starting the Bot](#3-starting-the-bot)
 - [What to read next?](#what-to-read-next)
 - [Attribution](#attribution)
 
@@ -19,11 +18,9 @@ If you create an `Updater` object, it will create a `Dispatcher`. You can then r
 
 To begin, you'll need an Access Token. If you already read and followed [Introduction to the API](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Introduction-to-the-API), you can use the one you generated then. If not: To generate an Access Token, you have to talk to [@BotFather](https://telegram.me/botfather) and follow a few simple steps (described [here](https://core.telegram.org/bots#6-botfather)). You should really read the introduction first, though.
 
-### Your first R Bot, step by step
+With that said, it is time to get started and build a Telegram Bot with R!
 
-So, *let's get started!*
-
-#### 1. Creating the `Updater` object
+### 1. Creating the `Updater` object
 
 First, you first must create an `Update` object. Replace `'TOKEN'` with your Bot's API token.
 
@@ -68,7 +65,7 @@ updater <- Updater(token = bot_token('RBot'))
 dispatcher <- updater$dispatcher
 ```
 
-#### 2. The first function
+### 2. The first function
 
 Now, you can define a function that should process a specific type of update:
 
@@ -86,7 +83,7 @@ start_handler <- CommandHandler('start', start)
 dispatcher$add_handler(start_handler)
 ```
 
-#### 3. Starting the bot
+### 3. Starting the Bot
 
 And that's all you need. To start the bot, run:
 
@@ -100,6 +97,6 @@ Give it a try! Start a chat with your bot and issue the `/start` command - if al
 
 Want more? In the [next page 'Basic Functionalities'](https://github.com/ebeneditos/telegram.ext/wiki/basic-functionalities) you can learn how to add some useful functionalities to the Bot.
 
-### Attribution
+## Attribution
 
 This tutorial is adapted from [Your first bot](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Extensions-–-Your-first-Bot) tutorial for `python-telegram-bot`. Functions have been named with same nomenclature so to make it easier to follow.
