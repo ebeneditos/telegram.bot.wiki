@@ -1,4 +1,4 @@
-In this tutorial we will explain to build a Bot with R package `telegram.ext`, following the next steps:
+In this tutorial we will explain to build a Bot with R and `telegram.ext`, following the next steps:
 
 1. [Creating the `Updater` object](#1-creating-the-updater-object)
 2. [The first function](#2-the-first-function)
