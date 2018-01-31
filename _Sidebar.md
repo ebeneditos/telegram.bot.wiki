@@ -1,5 +1,6 @@
 ### Must read
 
+- [Introduction to the API](https://github.com/ebeneditos/telegram.ext/wiki/Introduction-to-the-API)
 
 ### Resources
 1. [Your first R Bot in 3 steps](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps)
