@@ -5,7 +5,7 @@
 	1. [Creating the `Updater` object](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#1-creating-the-updater-object)
 	2. [The first function](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#2-the-first-function)
 	3. [Starting the bot](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#3-starting-the-bot)
-- [What to read next?](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#what-to-read-next?)
+- [What to read next?](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#what-to-read-next)
 - [Attribution](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps#attribution)
 
 ## Introduction
