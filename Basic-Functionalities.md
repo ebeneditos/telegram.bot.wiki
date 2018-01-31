@@ -2,8 +2,8 @@ In the [previous tutorial](https://github.com/ebeneditos/telegram.ext/wiki/Tutor
 
 - [Text responses]()
 - [Commands with arguments]()
-- [Unknown commands handling]()
-- [Stopping the Bot]()
+- [Unknown command handling]()
+- [Stopping the Bot](attribution)
 
 ### Text responses
 
