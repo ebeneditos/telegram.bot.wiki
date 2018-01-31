@@ -1,0 +1,92 @@
+In the previous [tutorial](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps) we saw how to build quickly a Telegram Bot with R and `telegram.ext`. But our Bot can now only answer to the `/start` command, so now we are going to add a couple of functionalities, including:
+
+- [Text responses]()
+- [Commands with arguments]()
+- [Unknown commands handling]()
+- [Stopping the Bot]()
+
+### Text responses
+
+Let's add another handler that listens for regular messages.
+Use the `MessageHandler`, another `Handler` subclass, to echo to all text messages:
+
+```r
+echo <- function(bot, update){
+	bot$sendMessage(chat_id = update$message$chat_id, text = update$message$text)
+}
+
+echo_handler <- MessageHandler(echo, Filters$text)
+dispatcher$add_handler(echo_handler)
+```
+
+From now on, your bot should echo all non-command messages it receives.
+
+**Note:** As soon as you add new handlers to `dispatcher`, they are in effect.
+
+**Note:** The `Filters` object contains a number of functions that filter incoming messages for text, images, status updates and more.
+Any message that returns `TRUE` for at least one of the filters passed to `MessageHandler` will be accepted.
+You can also write your own filters if you want.
+
+### Commands with arguments
+
+Let's add some actual functionality to your bot. We want to implement a `/caps` command that will take some text as an argument and reply to it in CAPS.
+To make things easy, you can receive the arguments (as a `vector`, split on spaces) that were passed to a command in the callback function:
+
+```r
+caps <- function(bot, update, args){
+	text_caps <- toupper(paste(args, collapse = ' '))
+	bot$sendMessage(chat_id = update$message$chat_id, text = text_caps)
+}
+
+caps_handler <- CommandHandler('caps', caps, pass_args = TRUE)
+dispatcher$add_handler(caps_handler)
+```
+
+**Note:** Take a look at the `pass_args = TRUE` in the `CommandHandler` initiation.
+This is required to let the handler know that you want it to pass the list of command arguments to the callback.
+All handler classes have keyword arguments like this. Some are the same among all handlers, some are specific to the handler class.
+If you use a new type of handler for the first time, look it up in the docs and see if one of them is useful to you.
+
+### Unknown commands handling
+
+Not bad! However, some confused users might try to send commands to the bot that it doesn't understand, so you can use a `MessageHandler` with a `command` filter to reply to all commands that were not recognized by the previous handlers.
+
+```r
+unknown <- function(bot, update){
+	bot$sendMessage(chat_id = update$message$chat_id,
+                        text = "Sorry, I didn't understand that command.")
+}
+
+unknown_handler <- MessageHandler(unknown, Filters$command)
+dispatcher$add_handler(unknown_handler)
+```
+
+## Stopping the Bot
+
+If you're done playing around, you can stop the Bot either by using the the `interrupt R` command in the session menu or by calling the `updater$stop_polling()` method. Below we will define a command that uses this method:
+
+```r
+# Supperassign the updater
+updater <<- Updater(token = 'TOKEN')
+
+# Example of a 'kill' command
+kill <- function(bot, update){
+  bot$sendMessage(chat_id = update$message$chat_id,
+                  text = "Bye!")
+  bot$clean_updates()
+  updater$stop_polling()
+}
+
+kill_handler <- CommandHandler('kill', kill)
+dispatcher$add_handler(kill_handler)
+```
+
+Now you can send the command `/kill` from Telegram to stop the Bot.
+
+**Note:** With the ['superassignment' operator](https://stat.ethz.ch/pipermail/r-help/2011-April/275905.html) `<<-` we assign the `updater` in the enclosing environment so to call it from inside the `kill` function.
+
+That's it for now! With this you may have the first guidelines to develop your R bot!
+
+## Attribution
+
+This tutorial is adapted from [Your first bot](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Extensions-–-Your-first-Bot) tutorial for `python-telegram-bot`. Functions have been named with same nomenclature so to make it easier to follow.
