@@ -1,4 +1,4 @@
-In this page you will learn how the Telegram Bot API works and how you can connect it from R using the `telegram.ext` package, with the following sections:
+In this page you will learn how the Telegram Bot API works and how you can connect to it from R, with the following sections:
 
 - [Creating a Telegram Bot](#creating-a-telegram-bot)
 - [Introduction to the Telegram Bot API](#introduction-to-the-telegram-bot-api)
