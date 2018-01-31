@@ -1,9 +1,9 @@
 ### Table of contents
 
 - [Introduction](#introduction)
-  1. [Creating the `Updater` object](#1-creating-the-updater-object)
-  2. [The first function](#2-the-first-function)
-  3. [Starting the Bot](#3-starting-the-bot)
+1. [Creating the `Updater` object](#1-creating-the-updater-object)
+2. [The first function](#2-the-first-function)
+3. [Starting the Bot](#3-starting-the-bot)
 - [What to read next?](#what-to-read-next)
 - [Attribution](#attribution)
 
