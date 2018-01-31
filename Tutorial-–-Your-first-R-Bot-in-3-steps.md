@@ -8,7 +8,7 @@ First, though, let's introduce the `telegram.ext` package.
 
 ### Introduction
 
-The `telegram.ext` package is built on top of the pure API implementation. It provides an easy-to-use interface and takes some work off the programmer. It uses `telegram` package methods to connect to the API and is based on the `python-telegra-bot` library, using the nomenclature from its `telegram.ext` submodule. 
+The `telegram.ext` package is built on top of the pure API implementation. It provides an easy-to-use interface and takes some work off the programmer. It uses `telegram` package methods to connect to the API and is based on the `python-telegram-bot` library, using the nomenclature from its `telegram.ext` submodule. 
 
 It consists of several `R6` classes, but the two most important ones are `Updater` and `Dispatcher`.
 
