@@ -66,8 +66,10 @@ dispatcher$add_handler(unknown_handler)
 If you're done playing around, you can stop the Bot either by using the the `interrupt R` command in the session menu or by calling the `updater$stop_polling()` method. Below we will define a command that uses this method:
 
 ```r
-# Supperassign the updater
+# Replace the original line with
 updater <<- Updater(token = 'TOKEN')
+
+...
 
 # Example of a 'kill' command
 kill <- function(bot, update){
@@ -83,7 +85,7 @@ dispatcher$add_handler(kill_handler)
 
 Now you can send the command `/kill` from Telegram to stop the Bot.
 
-**Note:** With the ['superassignment' operator](https://stat.ethz.ch/pipermail/r-help/2011-April/275905.html) `<<-` we assign the `updater` in the enclosing environment so to call it from inside the `kill` function.
+**Note:** With the [*superassignment* operator `<<-`](https://stat.ethz.ch/pipermail/r-help/2011-April/275905.html) we assign the `updater` in the enclosing environment so to call it from inside the `kill` function.
 
 That's it for now! With this you may have the first guidelines to develop your R bot!
 
