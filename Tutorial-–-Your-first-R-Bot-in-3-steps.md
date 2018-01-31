@@ -17,7 +17,7 @@ If you create an `Updater` object, it will create a `Dispatcher`. You can then r
 
 To begin, you'll need to create a Telegram Bot in order to get an Access Token. You can do so by talking to [@BotFather](https://telegram.me/botfather) and follow a few simple steps (described [here](https://core.telegram.org/bots#6-botfather)).
 
-With that said, let's *get started*!
+With that said, let's *get started!*
 
 ### 1. Creating the `Updater` object
 
