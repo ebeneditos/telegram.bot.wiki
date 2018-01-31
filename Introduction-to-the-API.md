@@ -4,8 +4,6 @@ In this page you will learn how the Telegram Bot API works and how you can conne
 - [Introduction to the Telegram Bot API](#introduction-to-the-telegram-bot-api)
 - [The `telegram.ext` Package](#the-telegramext-package)
 
-So, let's *get started!*
-
 ### Creating a Telegram Bot
 
 To begin, though, you'll need to create a Telegram Bot in order to get an Access Token. You can do so by talking to [@BotFather](https://telegram.me/botfather) and following a few simple steps (described [here](https://core.telegram.org/bots#6-botfather)).
