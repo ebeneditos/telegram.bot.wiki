@@ -18,7 +18,7 @@ If you create an `Updater` object, it will create a `Dispatcher`. You can then r
 
 To begin, you'll need an Access Token. If you already read and followed [Introduction to the API](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Introduction-to-the-API), you can use the one you generated then. If not: To generate an Access Token, you have to talk to [@BotFather](https://telegram.me/botfather) and follow a few simple steps (described [here](https://core.telegram.org/bots#6-botfather)). You should really read the introduction first, though.
 
-With that said, it is time to get started and build a Telegram Bot with R!
+With that said, let's *get started*!
 
 ### 1. Creating the `Updater` object
 
