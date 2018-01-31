@@ -61,7 +61,7 @@ unknown_handler <- MessageHandler(unknown, Filters$command)
 dispatcher$add_handler(unknown_handler)
 ```
 
-## Stopping the Bot
+### Stopping the Bot
 
 If you're done playing around, you can stop the Bot either by using the the `interrupt R` command in the session menu or by calling the `updater$stop_polling()` method. Below we will define a command that uses this method:
 
