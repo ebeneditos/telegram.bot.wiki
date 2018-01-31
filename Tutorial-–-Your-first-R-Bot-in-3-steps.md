@@ -1,3 +1,11 @@
+In this tutorial we will explain to build a Bot with R package `telegram.ext`, following the next steps:
+
+1. [Creating the `Updater` object](#1-creating-the-updater-object)
+2. [The first function](#2-the-first-function)
+3. [Starting the Bot](#3-starting-the-bot)
+
+First, though, let's introduce the `telegram.ext` package.
+
 ### Introduction
 
 The `telegram.ext` package is built on top of the pure API implementation. It provides an easy-to-use interface and takes some work off the programmer. It uses `telegram` package methods to connect to the API and is based on the `python-telegra-bot` library, using the nomenclature from its `telegram.ext` submodule. 
@@ -9,13 +17,7 @@ If you create an `Updater` object, it will create a `Dispatcher`. You can then r
 
 To begin, you'll need an Access Token. If you already read and followed [Introduction to the API](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Introduction-to-the-API), you can use the one you generated then. If not: To generate an Access Token, you have to talk to [@BotFather](https://telegram.me/botfather) and follow a few simple steps (described [here](https://core.telegram.org/bots#6-botfather)). You should really read the introduction first, though.
 
-With that said, we will proceed to build a Bot with R, following the next steps:
-
-1. [Creating the `Updater` object](#1-creating-the-updater-object)
-2. [The first function](#2-the-first-function)
-3. [Starting the Bot](#3-starting-the-bot)
-
-So, let's *get started*!
+With that said, let's *get started*!
 
 ### 1. Creating the `Updater` object
 
