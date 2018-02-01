@@ -77,7 +77,7 @@ bot$send_message(chat_id = <chat-id>, text = 'TextReply')
 
 ### What to read next?
 
-If you want to learn how to build a bot that is continuously running and is able to respond to multiple input data formats, you can check the next section, [Your first R Bot in 3 steps](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps).
+If you want to learn how to build a bot that is continuously running and is able to respond to multiple input data formats, you can check the next section, [Building an R Bot in 3 steps](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Building-an-R-Bot-in-3-steps).
 
 ### Attribution
 
