@@ -3,7 +3,7 @@
 - [Introduction to the API](https://github.com/ebeneditos/telegram.ext/wiki/Introduction-to-the-API)
 
 ### Resources
-1. [Your first R Bot in 3 steps](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Your-first-R-Bot-in-3-steps)
+1. [Building an R Bot in 3 steps](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-building-an-R-Bot-in-3-steps)
 2. [Basic Functionalities](https://github.com/ebeneditos/telegram.ext/wiki/Basic-Functionalities)
 
 ### Others
