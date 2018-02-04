@@ -14,7 +14,7 @@ You should get a reply instantly that asks you to choose a name for your Bot. Yo
 
     RBot
 
-Bot Father will now ask you to pick a username for your Bot. This username has to end in `bot`, and be globally unique. In this tutorial we'll indicate the Bot's username with `<your-bot-username>`, so you'll have to substitute your chosen username wherever relevant from now on. Send your chosen username to Bot Father:
+BotFather will now ask you to pick a username for your Bot. This username has to end in `bot`, and be globally unique. In this tutorial we'll indicate the Bot's username with `<your-bot-username>`, so you'll have to substitute your chosen username wherever relevant from now on. Send your chosen username to BotFather:
 
     <your-bot-username>
     
