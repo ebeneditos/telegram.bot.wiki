@@ -14,11 +14,14 @@ Now, you could update the handler with this filter:
 
 ```r
 kill_handler <- CommandHandler('kill', kill, filter_user)
-```r
+```
+
 ### Text or command filter
 
 Filters can also be added to the `Filters` object. Within it, we can see that `Filters$text` and `Filters$command` are mutually exclusive, so we could add a filter for messages that can be either one of them. This would result as:
 
-    Filters$text_or_command <- function(message){
-                                   !is.null(message$text)
-                               }
+```r
+Filters$text_or_command <- function(message){
+                               !is.null(message$text)
+                           }
+```
