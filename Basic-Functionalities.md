@@ -75,7 +75,9 @@ updater <<- Updater(token = 'TOKEN')
 kill <- function(bot, update){
   bot$sendMessage(chat_id = update$message$chat_id,
                   text = "Bye!")
-  bot$clean_updates()
+  # Clean 'kill' update
+  bot$get_updates(offset = update$update_id + 1)
+  # Stop the updater polling
   updater$stop_polling()
 }
 
@@ -83,11 +85,13 @@ kill_handler <- CommandHandler('kill', kill)
 dispatcher$add_handler(kill_handler)
 ```
 
-Now you can send the command `/kill` from Telegram to stop the Bot.
+Now you can send the command `/kill` from Telegram to stop the Bot. However, in a production environment it wouldn't be recommendable to leave this command as it is now, as anyone could stop the bot. To solve this,  you can create a customed filter in order to make this command available only for a certain `user_id`, for instance. This is explained in the [next page](https://github.com/ebeneditos/telegram.ext/wiki/Custom-Filters).
 
 **Note:** With the [*superassignment* operator `<<-`](https://stat.ethz.ch/pipermail/r-help/2011-April/275905.html) we assign the `updater` in the enclosing environment so to call it from inside the `kill` function.
 
-That's it for now! With this you may have the first guidelines to develop your R bot!
+### What to read next?
+
+You can read more about customising filters in the next page: [Custom Filters](https://github.com/ebeneditos/telegram.ext/wiki/Custom-Filters).
 
 ### Attribution
 
