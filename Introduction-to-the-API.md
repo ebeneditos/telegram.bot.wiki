@@ -6,7 +6,7 @@ In this page you will learn how the Telegram Bot API works and how you can conne
 
 ### Creating a Telegram Bot
 
-First, you must have or [create a Telegram account](https://web.telegram.org). Second, you'll need to create a Telegram Bot in order to get an Access Token. You can do so by talking to [@BotFather](https://telegram.me/botfather) and following a [few simple steps](https://core.telegram.org/bots#6-botfather). Telegram bots can receive *messages* or *commands*. The former are simply text that you send as if you were sending a message to another person, while the latter are prefixed with a `/` character. To create a new bot, send the following command to BotFather as a chat (exactly as if you were talking to another person on Telegram):
+First, you must have or [create a Telegram account](https://web.telegram.org). Second, you'll need to create a Telegram Bot in order to get an Access Token. You can do so by talking to [@BotFather](https://telegram.me/botfather) and following a [few simple steps](https://core.telegram.org/bots#6-botfather). Telegram bots can receive *messages* or *commands*. The former are simply text that you send as if you were sending a message to another person, while the latter are prefixed with a `/` character. To create a new bot, send the following command to *BotFather* as a chat (exactly as if you were talking to another person on Telegram):
 
     /newbot
     
@@ -14,11 +14,11 @@ You should get a reply instantly that asks you to choose a name for your Bot. Yo
 
     RBot
 
-BotFather will now ask you to pick a username for your Bot. This username has to end in `bot`, and be globally unique. In this tutorial we'll indicate the Bot's username with `<your-bot-username>`, so you'll have to substitute your chosen username wherever relevant from now on. Send your chosen username to BotFather:
+*BotFather* will now ask you to pick a username for your Bot. This username has to end in `bot`, and be globally unique. In this tutorial we'll indicate the Bot's username with `<your-bot-username>`, so you'll have to substitute your chosen username wherever relevant from now on. Send your chosen username to *BotFather*:
 
     <your-bot-username>
     
-After doing so, BotFather will send you a "Congratulations" message, which will include a token. The token should look something like this:
+After doing so, *BotFather* will send you a "Congratulations" message, which will include a token. The token should look something like this:
 
 `123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11`
 
