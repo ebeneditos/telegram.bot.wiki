@@ -34,7 +34,11 @@ The first part of the URL indicates that you want to communicate with the Telegr
 
 #### Retrieving messages sent to your Bot
 
-The simplest way to retrieve messages sent to your Bot is through the `getUpdates` call. If you visit `https://api.telegram.org/bot<your-bot-token>/getUpdates`, you'll get a JSON response of all the new messages sent to your Bot. Try sending a message to your Bot and visit that URL.
+The simplest way to retrieve messages sent to your Bot is through the `getUpdates` call:
+
+`https://api.telegram.org/bot<your-bot-token>/getUpdates`
+
+If you this page ou'll get a JSON response of all the new messages sent to your Bot. Try sending a message to your Bot and visit that URL.
 
 #### Sending a message from your Bot
 
