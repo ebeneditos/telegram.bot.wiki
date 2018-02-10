@@ -1,1 +1,0 @@
-Page moved to [Building an R Bot in 3 Steps](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Building-an-R-Bot-in-3-steps)
