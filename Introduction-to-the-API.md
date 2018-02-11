@@ -2,21 +2,27 @@ In this page you will learn how the Telegram Bot API works and how you can conne
 
 - [Creating a Telegram Bot](#creating-a-telegram-bot)
 - [Introduction to the Telegram Bot API](#introduction-to-the-telegram-bot-api)
-- [The `telegram.ext` Package](#the-telegramext-package)
+- [The `telegram.bot` Package](#the-telegrambot-package)
 
-### Creating a Telegram Bot
+# Creating a Telegram Bot
 
 First, you must have or [create a Telegram account](https://web.telegram.org). Second, you'll need to create a Telegram Bot in order to get an Access Token. You can do so by talking to [`@BotFather`](https://telegram.me/botfather) and following a [few simple steps](https://core.telegram.org/bots#6-botfather). Telegram bots can receive *messages* or *commands*. The former are simply text that you send as if you were sending a message to another person, while the latter are prefixed with a `/` character. To create a new bot, send the following command to *BotFather* as a chat (exactly as if you were talking to another person on Telegram):
 
-    /newbot
-    
+```bash
+/newbot
+```
+
 You should get a reply instantly that asks you to choose a name for your Bot. You have to send then the name you want for the bot, which can be anyone, for instance:
 
-    RBot
+```bash
+RBot
+```
 
 *BotFather* will now ask you to pick a username for your Bot. This username has to end in `bot`, and be globally unique. In this tutorial we'll indicate the Bot's username with `<your-bot-username>`, so you'll have to substitute your chosen username wherever relevant from now on. Send your chosen username to *BotFather*:
 
-    <your-bot-username>
+```bash
+<your-bot-username>
+```
     
 After doing so, *BotFather* will send you a "Congratulations" message, which will include a token. The token should look something like this:
 
@@ -24,7 +30,7 @@ After doing so, *BotFather* will send you a "Congratulations" message, which wil
 
 For the rest of this tutorial, we'll indicate where you need to put your token by using `<your-bot-token>` or just `TOKEN`. Take note of the token, as you'll need it in the code that you are about to write.
 
-### Introduction to the Telegram Bot API
+# Introduction to the Telegram Bot API
 
 You can control your Bot by sending HTTPS requests to Telegram. This means that the simplest way to interact with your Bot is through a web browser. By visiting different URLs, you send different commands to your Bot. The simplest command is one where you get information about your Bot. Visit the following URL in your browser (substituting the `TOKEN` that you got before):
 
@@ -32,7 +38,7 @@ You can control your Bot by sending HTTPS requests to Telegram. This means that 
 
 The first part of the URL indicates that you want to communicate with the Telegram API (`api.telegram.org`). You follow this with `/bot` to say that you want to send a command to your Bot, and immediately after you add your `TOKEN` to identify which bot you want to send the command to and to prove that you own it. Finally, you specify the command that you want to send (`/getMe`) which in this case just returns basic information about our Bot using JSON.
 
-#### Retrieving messages sent to your Bot
+## Retrieving messages sent to your Bot
 
 The simplest way to retrieve messages sent to your Bot is through the `getUpdates` call:
 
@@ -40,7 +46,7 @@ The simplest way to retrieve messages sent to your Bot is through the `getUpdate
 
 If you this page ou'll get a JSON response of all the new messages sent to your Bot. Try sending a message to your Bot and visit that URL.
 
-#### Sending a message from your Bot
+## Sending a message from your Bot
 
 The final API call that we'll try out in the browser is that used to send a message. To do this, you need the chat ID for the chat where you want to send the message. There are a bunch of different IDs in the JSON response from the `getUpdates` call, so make sure you get the right one. It's the id field which is inside the chat field. Once you have this ID, visit the following URL in your browser, substituting `<chat-id>` for your chat ID.
 
@@ -48,21 +54,21 @@ The final API call that we'll try out in the browser is that used to send a mess
 
 Once you've visited this URL, you should see a message from your Bot sent to your which says "TestReply".
 
-### The telegram.ext Package
+# The telegram.bot Package
 
-You could program with R some functions that send these HTTPS requests and processes its responses. Fortunately, there is a package that allows you to do that: `telegram.ext`. It uses `httr` and `jsonlite` packages to do such work. Additionally, it features a number of tools to make the development of Telegram bots with R easy and straightforward, providing an easy-to-use interface that takes some work off the programmer.
+You could program with R some functions that send these HTTPS requests and processes its responses. Fortunately, there is a package that allows you to do that: `telegram.bot`. It uses `httr` and `jsonlite` packages to do such work. Additionally, it features a number of tools to make the development of Telegram bots with R easy and straightforward, providing an easy-to-use interface that takes some work off the programmer.
 
-Thereby, the `telegram.ext` package consists of several `R6` classes, and the API is exposed via the `Bot` class. The methods are the *snake_case* equivalents of the methods described in the official [Telegram Bot API](https://core.telegram.org/bots/api). The exact *camelCase* method names as in the Telegram docs are also available for your convenience. So for example `Bot$get_updates` is the same as `Bot$getUpdates`.
+Thereby, the `telegram.bot` package consists of several `R6` classes, and the API is exposed via the `Bot` class. The methods are the *snake_case* equivalents of the methods described in the official [Telegram Bot API](https://core.telegram.org/bots/api). The exact *camelCase* method names as in the Telegram docs are also available for your convenience. So for example `Bot$get_updates` is the same as `Bot$getUpdates`.
 
-#### Creating a Bot instance
+## Creating a Bot instance
 
-To get a feeling for the API and how to use it with `telegram.ext`, we will reproduce the URL based example we just saw, done with R with this package.
+To get a feeling for the API and how to use it with `telegram.bot`, we will reproduce the URL based example we just saw, done with R with this package.
 
 First, create an instance of the `Bot` class, where `TOKEN` should be replaced by the API token you received from `@BotFather`:
 
 ```r
 # install.packages("devtools")
-devtools::install_github("ebeneditos/telegram.ext")
+devtools::install_github("ebeneditos/telegram.bot")
 
 bot = Bot(token = 'TOKEN')
 ```
@@ -75,7 +81,7 @@ print(bot$get_me())
 
 **Note:** Bots can't initiate conversations with users. A user must either add them to a group or send them a message first. People can use `telegram.me/<your-bot-username>` links or username search to find your bot (searching for `@<your-bot-username>` in any of the Telegram clients).
 
-#### Getting and retreiving messages
+## Getting and retreiving messages
 
 You can get updates from your bot with the command:
 
@@ -91,7 +97,7 @@ bot$send_message(chat_id = <chat-id>, text = 'TestReply')
 
 ### What to read next?
 
-If you want to learn how to build a bot that is continuously running and is able to respond to multiple input data formats, you can check the next section, [Building an R Bot in 3 steps](https://github.com/ebeneditos/telegram.ext/wiki/Tutorial-–-Building-an-R-Bot-in-3-steps).
+If you want to learn how to build a bot that is continuously running and is able to respond to multiple input data formats, you can check the next section, [Building an R Bot in 3 steps](https://github.com/ebeneditos/telegram.bot/wiki/Tutorial-–-Building-an-R-Bot-in-3-steps).
 
 ### Attribution
 
