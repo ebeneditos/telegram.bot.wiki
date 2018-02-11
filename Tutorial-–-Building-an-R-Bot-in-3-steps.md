@@ -1,30 +1,29 @@
-In this tutorial we will explain how to build a Bot with R and `telegram.ext`, following the next steps:
+In this tutorial we will explain how to build a Bot with R and `telegram.bot` following the next steps:
 
 1. [Creating the `Updater` object](#1-creating-the-updater-object)
 2. [The first function](#2-the-first-function)
 3. [Starting the Bot](#3-starting-the-bot)
 
-First, though, let's introduce the `telegram.ext` package.
+First, though, let's introduce the `telegram.bot` package.
 
 ### Introduction
 
-The `telegram.ext` package is built on top of the pure API implementation. It provides an easy-to-use interface and takes some work off the programmer. It uses `telegram` package methods to connect to the API and is based on the `python-telegram-bot` library, using the nomenclature from its `telegram.ext` submodule. 
+The `telegram.bot` package is built on top of the pure API implementation. It provides an easy-to-use interface and takes some work off the programmer. It uses `telegram` package methods to connect to the API and is based on the `python-telegram-bot` library, using the nomenclature from its `telegram.ext` submodule. 
 
-It consists of several `R6` classes, but the two most important ones are `Updater` and `Dispatcher`.
+In order to build a bot that is continuously running and is able to respond to multiple input data formats, the `telegram.bot` package features several `R6` classes, but the two most important ones here are `Updater` and `Dispatcher`.
 
-The `Updater` class continuously fetches new updates from Telegram and passes them on to the `Dispatcher` class. 
-If you create an `Updater` object, it will create a `Dispatcher`. You can then register handlers of different types in the `Dispatcher`, which will sort the updates fetched by the `Updater` according to the handlers you registered, and deliver them to a callback function that you defined. Every handler is an instance of any subclass of the `Handler` class.
+The `Updater` class continuously fetches new updates from Telegram and passes them on to the `Dispatcher` class.  If you create an `Updater` object, it will create a `Dispatcher`. You can then register handlers of different types in the `Dispatcher`, which will sort the updates fetched by the `Updater` according to the handlers you registered, and deliver them to a callback function that you defined. Every handler is an instance of any subclass of the `Handler` class.
 
-To begin, you'll need an Access Token. If you already read and followed [Introduction to the API](https://github.com/ebeneditos/telegram.ext/wiki/Introduction-to-the-API), you can use the one you generated then. If not: To generate an Access Token, you have to talk to [@BotFather](https://telegram.me/botfather) and follow a few simple steps (described [here](https://core.telegram.org/bots#6-botfather)). You should really read the introduction first, though.
+To begin, you'll need an Access Token. If you already read and followed [Introduction to the API](https://github.com/ebeneditos/telegram.bot/wiki/Introduction-to-the-API), you can use the one you generated then. If not: To generate an Access Token, you have to talk to [@BotFather](https://telegram.me/botfather) and follow a few simple steps (described [here](https://core.telegram.org/bots#6-botfather)). You should really read the introduction first, though.
 
 With that said, let's *get started!*
 
-### 1. Creating the `Updater` object
+### 1. Creating the Updater object
 
-First, you first must create an `Update` object. Replace `'TOKEN'` with your Bot's API token.
+First, you first must create an `Update` object. Replace `TOKEN` with your Telegram Bot's API Access Token, which looks something like `123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11`.
 
 ```r
-library(telegram.ext)
+library(telegram.bot)
 updater <- Updater(token='TOKEN')
 ```
 
@@ -94,7 +93,7 @@ Give it a try! Start a chat with your bot and issue the `/start` command - if al
 
 ### What to read next?
 
-Want more? In the next page [Basic Functionalities](https://github.com/ebeneditos/telegram.ext/wiki/basic-functionalities) you can learn how to add some useful functionalities to the Bot.
+Want more? In the next page [Basic Functionalities](https://github.com/ebeneditos/telegram.bot/wiki/basic-functionalities) you can learn how to add some useful functionalities to the Bot.
 
 ### Attribution
 
