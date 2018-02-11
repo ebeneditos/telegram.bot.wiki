@@ -14,7 +14,7 @@ Now, you could update the handler with this filter:
 
 ```r
 kill_handler <- CommandHandler('kill', kill, filter_user)
-``
+```
 
 ### Text or command filter
 
