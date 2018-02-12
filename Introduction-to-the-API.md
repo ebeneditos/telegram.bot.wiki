@@ -70,7 +70,7 @@ First, create an instance of the `Bot` class, where `TOKEN` should be replaced b
 # install.packages("telegram.bot")
 library(telegram.bot)
 
-bot = Bot(token = 'TOKEN')
+bot <- Bot(token = 'TOKEN')
 ```
 
 To check if your credentials are correct, call the [getMe](https://core.telegram.org/bots/api#getme) API method:
