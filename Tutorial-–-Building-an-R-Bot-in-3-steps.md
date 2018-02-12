@@ -24,6 +24,7 @@ First, you first must create an `Update` object. Replace `TOKEN` with your Teleg
 
 ```r
 library(telegram.bot)
+
 updater <- Updater(token='TOKEN')
 ```
 
