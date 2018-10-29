@@ -95,7 +95,7 @@ This will retreive a `list` generated from the JSON response from the server. In
 bot$sendMessage(chat_id = <chat-id>, text = 'TestReply')
 ```
 
-#### Other Methods
+#### Other methods
 
 As you see, one of the core instances from the package is `Bot`, which represents a Telegram Bot. You can find a full list of the Telegram API methods implemented in its documentation (`?Bot`), but here there are some more examples:
 
