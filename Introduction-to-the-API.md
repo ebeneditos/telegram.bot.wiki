@@ -92,7 +92,8 @@ updates <- bot$getUpdates()
 This will retreive a `list` generated from the JSON response from the server. In order to send a response, you can do it so with the following command:
 
 ```r
-bot$sendMessage(chat_id = <chat-id>, text = 'TestReply')
+chat_id <- "CHAT_ID" # you can get it by sending a message to the bot and then check it with bot$getUpdates()
+bot$sendMessage(chat_id = chat_id, text = "Test reply")
 ```
 
 #### Other methods
@@ -100,12 +101,10 @@ bot$sendMessage(chat_id = <chat-id>, text = 'TestReply')
 As you see, one of the core instances from the package is `Bot`, which represents a Telegram Bot. You can find a full list of the Telegram API methods implemented in its documentation (`?Bot`), but here there are a few more examples:
 
 ```r
-chat_id <- <chat-id>
-
 # Send message
 bot$sendMessage(chat_id = chat_id,
-                text = '*foo bold text*',
-                parse_mode = 'Markdown')
+                text = "*foo bold text*",
+                parse_mode = "Markdown")
 
 # Send photo
 bot$sendPhoto(chat_id = chat_id,
@@ -117,7 +116,7 @@ bot$sendAudio(chat_id = chat_id,
 
 # Send document
 bot$sendDocument(chat_id = chat_id,
-                 document = "https://cran.r-project.org/web/packages/telegram.bot/telegram.bot.pdf")
+                 document = "https://github.com/ebeneditos/telegram.bot/raw/gh-pages/docs/telegram.bot.pdf")
 
 # Send sticker
 bot$sendSticker(chat_id = chat_id,
@@ -138,7 +137,7 @@ bot$sendLocation(chat_id = chat_id,
 
 # Send chat action
 bot$sendChatAction(chat_id = chat_id,
-                   action = 'typing')
+                   action = "typing")
 
 # Get user profile photos
 bot$getUserProfilePhotos(user_id = chat_id)
