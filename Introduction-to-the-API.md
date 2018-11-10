@@ -92,7 +92,7 @@ updates <- bot$getUpdates()
 This will retreive a `list` generated from the JSON response from the server. In order to send a response, you can do it so with the following command:
 
 ```r
-chat_id <- "CHAT_ID" # you can get it by sending a message to the bot and then check it with bot$getUpdates()
+chat_id <- "CHAT_ID" # you can retrieve it from bot$getUpdates() after sending a message to the bot
 bot$sendMessage(chat_id = chat_id, text = "Test reply")
 ```
 
