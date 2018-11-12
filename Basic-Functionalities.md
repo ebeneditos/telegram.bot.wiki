@@ -15,7 +15,7 @@ echo <- function(bot, update){
 	bot$sendMessage(chat_id = update$message$chat_id, text = update$message$text)
 }
 
-echo_handler <- MessageHandler(echo, Filters$text)
+echo_handler <- MessageHandler(echo, MessageFilters$text)
 dispatcher$add_handler(echo_handler)
 ```
 
@@ -23,7 +23,7 @@ From now on, your bot should echo all non-command messages it receives.
 
 **Note:** As soon as you add new handlers to `dispatcher`, they are in effect.
 
-**Note:** The `Filters` object contains a number of functions that filter incoming messages for text, images, status updates and more.
+**Note:** The `MessageFilters` object contains a number of functions that filter incoming messages for text, images, status updates and more.
 Any message that returns `TRUE` for at least one of the filters passed to `MessageHandler` will be accepted.
 You can also write your own filters if you want.
 
@@ -57,7 +57,7 @@ unknown <- function(bot, update){
                         text = "Sorry, I didn't understand that command.")
 }
 
-unknown_handler <- MessageHandler(unknown, Filters$command)
+unknown_handler <- MessageHandler(unknown, MessageFilters$command)
 dispatcher$add_handler(unknown_handler)
 ```
 
@@ -85,14 +85,6 @@ kill_handler <- CommandHandler('kill', kill)
 dispatcher$add_handler(kill_handler)
 ```
 
-Now you can send the command `/kill` from Telegram to stop the Bot. However, in a production environment it wouldn't be recommendable to leave this command as it is now, as anyone could stop the bot. To solve this, you can create a customed filter in order to make this command available only for a certain `user_id`, for instance. This is explained in the next section.
+Now you can send the command `/kill` from Telegram to stop the Bot. However, in a production environment it wouldn't be recommendable to leave this command as it is now, as anyone could stop the bot. To solve this, you can create a customized filter in order to make this command available only for a certain `user_id`, for instance. This is explained in the next section.
 
 **Note:** With the [*superassignment* operator `<<-`](https://stat.ethz.ch/pipermail/r-help/2011-April/275905.html) we assign the `updater` in the enclosing environment so to call it from inside the `kill` function.
-
-### What to read next?
-
-You can read more about customising filters in the next page: [Custom Filters](https://github.com/ebeneditos/telegram.bot/wiki/Custom-Filters).
-
-### Attribution
-
-This page is partially adapted from [`python-telegram-bot` Wiki](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Extensions-–-Your-first-Bot).
