@@ -15,7 +15,7 @@ First, you must have or [create a Telegram account](https://web.telegram.org). S
 You should get a reply instantly that asks you to choose a name for your Bot. You have to send then the name you want for the bot, which can be anyone, for instance:
 
 ```bash
-RBot
+RTelegramBot
 ```
 
 *BotFather* will now ask you to pick a username for your Bot. This username has to end in `bot`, and be globally unique. In this tutorial we'll indicate the Bot's username with `<your-bot-username>`, so you'll have to substitute your chosen username wherever relevant from now on. Send your chosen username to *BotFather*:
@@ -44,7 +44,7 @@ The simplest way to retrieve messages sent to your Bot is through the `getUpdate
 
 `https://api.telegram.org/bot<your-bot-token>/getUpdates`
 
-If you this page ou'll get a JSON response of all the new messages sent to your Bot. Try sending a message to your Bot and visit that URL.
+If you this page you'll get a JSON response of all the new messages sent to your Bot. Try sending a message to your Bot and visit that URL.
 
 #### Sending a message from your Bot
 
@@ -70,7 +70,7 @@ First, create an instance of the `Bot` class, where `TOKEN` should be replaced b
 # install.packages("telegram.bot")
 library(telegram.bot)
 
-bot <- Bot(token = 'TOKEN')
+bot <- Bot(token = "TOKEN")
 ```
 
 To check if your credentials are correct, call the [getMe](https://core.telegram.org/bots/api#getme) API method:
@@ -81,7 +81,7 @@ print(bot$getMe())
 
 **Note:** Bots can't initiate conversations with users. A user must either add them to a group or send them a message first. People can use `telegram.me/<your-bot-username>` links or username search to find your bot (searching for `@<your-bot-username>` in any of the Telegram clients).
 
-#### Getting and retreiving messages
+#### Getting and retrieving messages
 
 You can get updates from your bot with the command:
 
@@ -89,7 +89,7 @@ You can get updates from your bot with the command:
 updates <- bot$getUpdates()
 ```
 
-This will retreive a `list` generated from the JSON response from the server. In order to send a response, you can do it so with the following command:
+This will retrieve a `list` generated from the JSON response from the server. In order to send a response, you can do it so with the following command:
 
 ```r
 chat_id <- "CHAT_ID" # you can retrieve it from bot$getUpdates() after sending a message to the bot
@@ -143,12 +143,4 @@ bot$sendChatAction(chat_id = chat_id,
 bot$getUserProfilePhotos(user_id = chat_id)
 ```
 
-Note that you can also send local files by passing their path instead of an URL. Additionaly, all methods accept their equivalent `snake_case` syntax (e.g. `bot$get_me()` is equivalent to `bot$getMe()`).
-
-### What to read next?
-
-If you want to learn how to build a bot that is continuously running and is able to respond to multiple input data formats, you can check the next section, [Building an R Bot in 3 steps](https://github.com/ebeneditos/telegram.bot/wiki/Building-an-R-Bot-in-3-steps).
-
-### Attribution
-
-This page was inspired by [this tutorial](https://www.codementor.io/garethdwyer/building-a-telegram-bot-using-python-part-1-goi5fncay).
+Note that you can also send local files by passing their path instead of an URL. Additionally, all methods accept their equivalent `snake_case` syntax (e.g. `bot$get_me()` is equivalent to `bot$getMe()`).
