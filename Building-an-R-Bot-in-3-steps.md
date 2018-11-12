@@ -92,3 +92,7 @@ updater$start_polling()
 ```
 
 Give it a try! Start a chat with your bot and issue the `/start` command - if all went right, it will reply.
+
+### What to read next?		
+
+Want more? In the next page [Basic Functionalities](https://github.com/ebeneditos/telegram.bot/wiki/basic-functionalities) you can learn how to add some useful functionalities to the Bot.
