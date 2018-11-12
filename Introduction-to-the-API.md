@@ -144,3 +144,7 @@ bot$getUserProfilePhotos(user_id = chat_id)
 ```
 
 Note that you can also send local files by passing their path instead of an URL. Additionally, all methods accept their equivalent `snake_case` syntax (e.g. `bot$get_me()` is equivalent to `bot$getMe()`).
+
+### What to read next?		
+
+If you want to learn how to build a bot that is continuously running and is able to respond to multiple input data formats, you can check the next section, [Building an R Bot in 3 steps](https://github.com/ebeneditos/telegram.bot/wiki/Building-an-R-Bot-in-3-steps).
