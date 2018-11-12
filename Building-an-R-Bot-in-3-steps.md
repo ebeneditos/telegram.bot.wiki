@@ -8,7 +8,7 @@ First, though, let's introduce the `telegram.bot` package.
 
 ### Introduction
 
-The `telegram.bot` package is built on top of the pure API implementation. It provides an easy-to-use interface and takes some work off the programmer. It uses `telegram` package methods to connect to the API and is based on the `python-telegram-bot` library, using the nomenclature from its `telegram.ext` submodule. 
+The `telegram.bot` package is built on top of the pure API implementation. It provides an easy-to-use interface and takes some work off the programmer. It uses `telegram` package methods to connect to the API and is based on the `python-telegram-bot` library, using the nomenclature from its `telegram.ext` sub-module. 
 
 In order to build a bot that is continuously running and is able to respond to multiple input data formats, the `telegram.bot` package features several `R6` classes, but the two most important ones here are `Updater` and `Dispatcher`.
 
@@ -31,9 +31,9 @@ updater <- Updater(token='TOKEN')
 **Recommendation:** Following [Hadley's API
 guidelines](http://github.com/hadley/httr/blob/master/vignettes/api-packages.Rmd#appendix-api-key-best-practices)
 it's unsafe to type the `TOKEN` just in the R script. It's better to use
-enviroment variables set in `.Renviron` file.
+environment variables set in `.Renviron` file.
 
-So let's say you have named your bot `RBot` (it's the first question
+So let's say you have named your bot `RTelegramBot` (it's the first question
 you answered to the *BotFather* when creating it); you can open the `.Renviron` file with the R commands:
 
 ```r
@@ -44,8 +44,8 @@ file.edit(user_renviron) # Open with another text editor if this fails
 And put the following line with
 your `TOKEN` in your `.Renviron`:
 
-```bash
-R_TELEGRAM_BOT_RBot=TOKEN
+```{bash, eval = F}
+R_TELEGRAM_BOT_RTelegramBot=TOKEN
 ```
 If you follow the suggested `R_TELEGRAM_BOT_` prefix convention you'll be able
 to use the `bot_token` function (otherwise you'll have to get
@@ -55,7 +55,7 @@ After you've finished these steps **restart R** in order to have
 working environment variables. You can then create the `Updater` object as:
 
 ```r
-updater <- Updater(token = bot_token('RBot'))
+updater <- Updater(token = bot_token("RTelegramBot"))
 ```
 
 **Recommendation 2:** For quicker access to the `Dispatcher` used by your `Updater`, you can introduce it locally:
@@ -76,7 +76,7 @@ start <- function(bot, update){
 ```
 
 The goal is to have this function called every time the Bot receives a Telegram message that contains the `/start` command.
-To accomplish that, you can use a `CommandHandler` (one of the provided `Handler` subclasses) and register it in the dispatcher:
+To accomplish that, you can use a `CommandHandler` (one of the provided `Handler` sub-classes) and register it in the dispatcher:
 
 ```r
 start_handler <- CommandHandler('start', start)
@@ -92,11 +92,3 @@ updater$start_polling()
 ```
 
 Give it a try! Start a chat with your bot and issue the `/start` command - if all went right, it will reply.
-
-### What to read next?
-
-Want more? In the next page [Basic Functionalities](https://github.com/ebeneditos/telegram.bot/wiki/basic-functionalities) you can learn how to add some useful functionalities to the Bot.
-
-### Attribution
-
-This page is partially adapted from [`python-telegram-bot` Wiki](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Extensions-–-Your-first-Bot).
