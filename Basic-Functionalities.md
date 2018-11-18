@@ -23,8 +23,7 @@ From now on, your bot should echo all non-command messages it receives.
 
 **Note:** As soon as you add new handlers to `dispatcher`, they are in effect.
 
-**Note:** The `MessageFilters` object contains a number of functions that filter incoming messages for text, images, status updates and more.
-Any message that returns `TRUE` for at least one of the filters passed to `MessageHandler` will be accepted.
+**Note:** The `MessageFilters` object contains a number of functions that filter incoming messages for text, images, status updates and more. Any message that returns `TRUE` for at least one of the filters passed to `MessageHandler` will be accepted.
 You can also write your own filters if you want.
 
 ### Commands with arguments
@@ -44,8 +43,7 @@ dispatcher$add_handler(caps_handler)
 
 **Note:** Take a look at the `pass_args = TRUE` in the `CommandHandler` initiation.
 This is required to let the handler know that you want it to pass the list of command arguments to the callback.
-All handler classes have keyword arguments like this. Some are the same among all handlers, some are specific to the handler class.
-If you use a new type of handler for the first time, look it up in the docs and see if one of them is useful to you.
+All handler classes have keyword arguments like this. Some are the same among all handlers, some are specific to the handler class. If you use a new type of handler for the first time, look it up in the docs and see if one of them is useful to you.
 
 ### Unknown command handling
 
