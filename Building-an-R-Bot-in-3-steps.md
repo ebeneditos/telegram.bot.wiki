@@ -44,7 +44,7 @@ file.edit(user_renviron) # Open with another text editor if this fails
 And put the following line with
 your `TOKEN` in your `.Renviron`:
 
-```{bash, eval = F}
+```r
 R_TELEGRAM_BOT_RTelegramBot=TOKEN
 ```
 If you follow the suggested `R_TELEGRAM_BOT_` prefix convention you'll be able
