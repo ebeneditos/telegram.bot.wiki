@@ -1,4 +1,4 @@
-In this page you will learn how the Telegram Bot API works and how you can connect to it from R, with the following sections:
+In this vignette you will learn how the Telegram Bot API works and how you can connect to it from R, with the following sections:
 
 - [Creating a Telegram Bot](#creating-a-telegram-bot)
 - [Introduction to the Telegram Bot API](#introduction-to-the-telegram-bot-api)
@@ -6,7 +6,7 @@ In this page you will learn how the Telegram Bot API works and how you can conne
 
 ### Creating a Telegram Bot
 
-First, you must have or [create a Telegram account](https://web.telegram.org). Second, you'll need to create a Telegram Bot in order to get an Access Token. You can do so by talking to [`@BotFather`](https://telegram.me/botfather) and following a [few simple steps](https://core.telegram.org/bots#6-botfather). Telegram bots can receive *messages* or *commands*. The former are simply text that you send as if you were sending a message to another person, while the latter are prefixed with a `/` character. To create a new bot, send the following command to *BotFather* as a chat (exactly as if you were talking to another person on Telegram):
+First, you must have or [create a Telegram account](https://web.telegram.org). Second, you'll need to create a Telegram Bot in order to get an Access Token. You can do so by talking to [*@BotFather*](https://telegram.me/botfather) and following a [few simple steps](https://core.telegram.org/bots#6-botfather). Telegram bots can receive *messages* or *commands*. The former are simply text that you send as if you were sending a message to another person, while the latter are prefixed with a `/` character. To create a new bot, send the following command to *BotFather* as a chat (exactly as if you were talking to another person on Telegram):
 
 ```bash
 /newbot
@@ -64,7 +64,7 @@ Thereby, the `telegram.bot` package consists of several `R6` classes, and the AP
 
 To get a feeling for the API and how to use it with `telegram.bot`, we will reproduce the URL based example we just saw, done with R with this package.
 
-First, create an instance of the `Bot` class, where `TOKEN` should be replaced by the API token you received from `@BotFather`:
+First, create an instance of the `Bot` class, where `TOKEN` should be replaced by the API token you received from *@BotFather*:
 
 ```r
 # install.packages("telegram.bot")
@@ -93,7 +93,7 @@ This will retrieve a `list` generated from the JSON response from the server. In
 
 ```r
 chat_id <- "CHAT_ID" # you can retrieve it from bot$getUpdates() after sending a message to the bot
-bot$sendMessage(chat_id = chat_id, text = "Test reply")
+bot$sendMessage(chat_id = chat_id, text = "TestReply")
 ```
 
 #### Other methods
@@ -103,7 +103,7 @@ As you see, one of the core instances from the package is `Bot`, which represent
 ```r
 # Send message
 bot$sendMessage(chat_id = chat_id,
-                text = "*foo bold text*",
+                text = "foo *bold* _italic_",
                 parse_mode = "Markdown")
 
 # Send photo
@@ -140,11 +140,11 @@ bot$sendChatAction(chat_id = chat_id,
                    action = "typing")
 
 # Get user profile photos
-bot$getUserProfilePhotos(user_id = chat_id)
+photos <- bot$getUserProfilePhotos(user_id = chat_id)
+
+# Download user profile photo
+file_id <- photos$photos[[1L]][[1L]]$file_id
+bot$getFile(file_id, destfile = "photo.jpg")
 ```
 
 Note that you can also send local files by passing their path instead of an URL. Additionally, all methods accept their equivalent `snake_case` syntax (e.g. `bot$get_me()` is equivalent to `bot$getMe()`).
-
-### What to read next?		
-
-If you want to learn how to build a bot that is continuously running and is able to respond to multiple input data formats, you can check the next section, [Building an R Bot in 3 steps](https://github.com/ebeneditos/telegram.bot/wiki/Building-an-R-Bot-in-3-steps).
