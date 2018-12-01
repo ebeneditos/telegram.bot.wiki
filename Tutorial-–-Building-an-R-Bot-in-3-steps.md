@@ -8,24 +8,22 @@ First, though, let's introduce the `telegram.bot` package.
 
 ### Introduction
 
-The `telegram.bot` package is built on top of the pure API implementation. It provides an easy-to-use interface and takes some work off the programmer. It uses `telegram` package methods to connect to the API and is based on the `python-telegram-bot` library, using the nomenclature from its `telegram.ext` sub-module. 
-
 In order to build a bot that is continuously running and is able to respond to multiple input data formats, the `telegram.bot` package features several `R6` classes, but the two most important ones here are `Updater` and `Dispatcher`.
 
 The `Updater` class continuously fetches new updates from Telegram and passes them on to the `Dispatcher` class.  If you create an `Updater` object, it will create a `Dispatcher`. You can then register handlers of different types in the `Dispatcher`, which will sort the updates fetched by the `Updater` according to the handlers you registered, and deliver them to a callback function that you defined. Every handler is an instance of any subclass of the `Handler` class.
 
-To begin, you'll need an Access Token. If you already read and followed [Introduction to the API](https://github.com/ebeneditos/telegram.bot/wiki/Introduction-to-the-API), you can use the one you generated then. If not: To generate an Access Token, you have to talk to [@BotFather](https://telegram.me/botfather) and follow a few simple steps (described [here](https://core.telegram.org/bots#6-botfather)). You should really read the introduction first, though.
+To begin, you'll need an Access Token. If you already read and followed [Introduction to the API](https://github.com/ebeneditos/telegram.bot/wiki/Introduction-to-the-API), you can use the one you generated then. If not: To generate an Access Token, you have to talk to [*@BotFather*](https://telegram.me/botfather) and follow a few simple steps (described [here](https://core.telegram.org/bots#6-botfather)). You should really read the introduction first, though.
 
 With that said, let's *get started!*
 
 ### 1. Creating the Updater object
 
-First, you first must create an `Update` object. Replace `TOKEN` with your Telegram Bot's API Access Token, which looks something like `123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11`.
+First, you first must create an `Updater` object. Replace `TOKEN` with your Telegram Bot's API Access Token, which looks something like `123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11`.
 
 ```r
 library(telegram.bot)
 
-updater <- Updater(token='TOKEN')
+updater <- Updater(token = "TOKEN")
 ```
 
 **Recommendation:** Following [Hadley's API
@@ -37,8 +35,7 @@ So let's say you have named your bot `RTelegramBot` (it's the first question
 you answered to the *BotFather* when creating it); you can open the `.Renviron` file with the R commands:
 
 ```r
-user_renviron <- path.expand(file.path("~", ".Renviron"))
-file.edit(user_renviron) # Open with another text editor if this fails
+file.edit(path.expand(file.path("~", ".Renviron")))
 ```
 
 And put the following line with
@@ -58,12 +55,6 @@ working environment variables. You can then create the `Updater` object as:
 updater <- Updater(token = bot_token("RTelegramBot"))
 ```
 
-**Recommendation 2:** For quicker access to the `Dispatcher` used by your `Updater`, you can introduce it locally:
-
-```r
-dispatcher <- updater$dispatcher
-```
-
 ### 2. The first function
 
 Now, you can define a function that should process a specific type of update:
@@ -76,11 +67,11 @@ start <- function(bot, update){
 ```
 
 The goal is to have this function called every time the Bot receives a Telegram message that contains the `/start` command.
-To accomplish that, you can use a `CommandHandler` (one of the provided `Handler` sub-classes) and register it in the dispatcher:
+To accomplish that, you can use a `CommandHandler` (one of the provided `Handler` sub-classes) and register it in the `updaters`'s `dispatcher` (which is done with the `+` operator):
 
 ```r
-start_handler <- CommandHandler('start', start)
-dispatcher$add_handler(start_handler)
+start_handler <- CommandHandler("start", start)
+updater <- updater + start_handler
 ```
 
 ### 3. Starting the Bot
