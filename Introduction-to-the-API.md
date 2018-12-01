@@ -1,4 +1,4 @@
-In this vignette you will learn how the Telegram Bot API works and how you can connect to it from R, with the following sections:
+In this page you will learn how the Telegram Bot API works and how you can connect to it from R, with the following sections:
 
 - [Creating a Telegram Bot](#creating-a-telegram-bot)
 - [Introduction to the Telegram Bot API](#introduction-to-the-telegram-bot-api)
@@ -148,3 +148,7 @@ bot$getFile(file_id, destfile = "photo.jpg")
 ```
 
 Note that you can also send local files by passing their path instead of an URL. Additionally, all methods accept their equivalent `snake_case` syntax (e.g. `bot$get_me()` is equivalent to `bot$getMe()`).
+
+### What to read next?
+
+If you want to learn how to build a bot that is continuously running and is able to respond to multiple input data formats, you can check the next section, [Building an R Bot in 3 steps](https://github.com/ebeneditos/telegram.bot/wiki/Building-an-R-Bot-in-3-steps).
